@@ -32,15 +32,17 @@
         <Point X="8.312" Y="1.983" />
       </Path>
     </AssociationLine>
-    <AssociationLine Name="WorkoutSessions" Type="DAL.Entities.WorkoutSession" FixedFromPoint="true" FixedToPoint="true">
+    <AssociationLine Name="WorkoutSessions" Type="DAL.Entities.WorkoutSession" ManuallyRouted="true" FixedFromPoint="true" FixedToPoint="true">
       <Path>
         <Point X="7.25" Y="5.566" />
-        <Point X="3.688" Y="5.566" />
-        <Point X="3.688" Y="6" />
+        <Point X="6.342" Y="5.566" />
+        <Point X="6.342" Y="5.768" />
+        <Point X="4.5" Y="5.768" />
+        <Point X="4.5" Y="6" />
       </Path>
     </AssociationLine>
     <TypeIdentifier>
-      <HashCode>ACADAAABBAAAAAAAAAAABAwAACCAAAAAAAAEACAAgAA=</HashCode>
+      <HashCode>ACADAAABBAAAAAAAAAAABAwAACCAAAAAAAAEACAAoAA=</HashCode>
       <FileName>Entities\Athlete.cs</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>

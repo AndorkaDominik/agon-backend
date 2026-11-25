@@ -1,6 +1,4 @@
-﻿using DAL.Entities;
-
-namespace Transfer.Dtos;
+﻿namespace Transfer.Dtos;
 
 public class WorkoutPlanDto
 {
