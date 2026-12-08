@@ -1,5 +1,4 @@
 ﻿using BLL.Services;
-using BLL.Exceptions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Transfer.Dtos;
@@ -8,7 +7,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(Roles = "Athlete")]
+[Authorize(Policy = "Athlete")]
 public class WorkoutSessionController(WorkoutSessionService workoutService) : ControllerBase
 {
     private readonly WorkoutSessionService _workoutSessionService = workoutService;
@@ -20,24 +19,8 @@ public class WorkoutSessionController(WorkoutSessionService workoutService) : Co
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<CreateWorkoutResponseDto>> CreateWorkout([FromBody] WorkoutSessionDto workoutSessionDto)
     {
-        try
-        {
-            var workout = await _workoutSessionService.CreateWorkoutAsync(workoutSessionDto, User);
-            if (workout == null)
-            {
-                return BadRequest("Failed to create workout");
-            }
-
-            return Created(nameof(workout), workout);
-        }
-        catch (ValidationException ex)
-        {
-            return BadRequest(new
-            {
-                message = "Validation failed.",
-                errors = ex.Errors.Select(e => new { field = e.PropertyName, error = e.ErrorMessage })
-            });
-        }
+        var workout = await _workoutSessionService.CreateWorkoutAsync(workoutSessionDto, User);
+        return Created(nameof(workout), workout);
     }
 
     [HttpPost("xp-reward")]
@@ -47,11 +30,6 @@ public class WorkoutSessionController(WorkoutSessionService workoutService) : Co
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<WorkoutXpRewardDto>> CalculateXpReward([FromBody] WorkoutSessionDto workoutSessionDto)
     {
-        if (workoutSessionDto?.Exercises == null)
-        {
-            return BadRequest("Workout data is required.");
-        }
-
         var xpReward = await _workoutSessionService.CalculateWorkoutXpPreviewAsync(workoutSessionDto, User);
         return Ok(xpReward);
     }

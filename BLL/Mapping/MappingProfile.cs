@@ -5,7 +5,7 @@ using BLL.Services;
 using DAL.Entities;
 using Transfer.Dtos;
 
-namespace API.Mapping;
+namespace BLL.Mapping;
 
 public class MappingProfile : Profile
 {

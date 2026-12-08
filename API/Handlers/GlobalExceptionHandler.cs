@@ -41,6 +41,13 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
         problemDetails.Extensions["traceId"] = httpContext.TraceIdentifier;
         problemDetails.Extensions["timestamp"] = DateTime.UtcNow;
 
+        if (exception is ValidationException validationException && validationException.Errors.Count > 0)
+        {
+            problemDetails.Extensions["errors"] = validationException.Errors
+                .GroupBy(e => e.PropertyName)
+                .ToDictionary(g => g.Key, g => g.Select(e => e.ErrorMessage).ToArray());
+        }
+
         return await _problemDetails.TryWriteAsync(new ProblemDetailsContext
         {
             HttpContext = httpContext,
@@ -50,7 +57,7 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
 
     private static (int StatusCode, string Title) MapException(Exception exception) => exception switch
     {
-        FluentValidation.ValidationException fvEx => (StatusCodes.Status400BadRequest, "Validation failed"),
+        FluentValidation.ValidationException => (StatusCodes.Status400BadRequest, "Validation failed"),
         ValidationException => (StatusCodes.Status400BadRequest, "Validation failed"),
         RegistrationFailedException => (StatusCodes.Status400BadRequest, "Registration failed"),
         UserUpdateFailedException => (StatusCodes.Status400BadRequest, "User update failed"),

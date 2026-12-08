@@ -72,7 +72,7 @@ public class AuthService(
 
         if (!result.Succeeded)
         {
-            throw new RegistrationFailedException("User registration failed.");
+            throw new RegistrationFailedException(string.Join(" ", result.Errors.Select(e => e.Description)));
         }
 
         await _userManager.AddToRoleAsync(user, request.UserType);

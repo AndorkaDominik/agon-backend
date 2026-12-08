@@ -1,5 +1,6 @@
 ﻿using API.Hubs;
 using BLL.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using Transfer.Dtos;
@@ -8,6 +9,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class TrainerController(
     TrainerService trainerService,
     IHubContext<DiscussionHub> hubContext

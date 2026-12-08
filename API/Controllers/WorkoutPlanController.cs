@@ -1,5 +1,4 @@
-﻿using BLL.Exceptions;
-using BLL.Services;
+﻿using BLL.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Transfer.Dtos;
@@ -64,19 +63,8 @@ public class WorkoutPlanController(
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<WorkoutPlanDto>> CreateNewPlan([FromBody] WorkoutPlanDto workoutPlanDto)
     {
-        try
-        {
-            var plan = await _workoutPlanService.CreateNewPlanAsync(workoutPlanDto, User);
-            return Created(nameof(plan), plan);
-        }
-        catch (ValidationException ex)
-        {
-            return BadRequest(new
-            {
-                message = "Validation failed.",
-                errors = ex.Errors.Select(e => new { field = e.PropertyName, error = e.ErrorMessage })
-            });
-        }
+        var plan = await _workoutPlanService.CreateNewPlanAsync(workoutPlanDto, User);
+        return Created(nameof(plan), plan);
     }
 
     [HttpPost("assign-plan")]

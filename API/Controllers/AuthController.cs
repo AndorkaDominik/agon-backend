@@ -1,5 +1,4 @@
-﻿using BLL.Exceptions;
-using BLL.Services;
+﻿using BLL.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Transfer.Dtos;
@@ -19,19 +18,8 @@ public class AuthController(
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<AuthResponseDto>> Register([FromBody] RegisterRequestDto request)
     {
-        try
-        {
-            var response = await _authService.RegisterAsync(request);
-            return CreatedAtAction(nameof(GetCurrentUser), new { id = response.UserId }, response);
-        }
-        catch (ValidationException ex)
-        {
-            return BadRequest(new
-            {
-                message = "Validation failed.",
-                errors = ex.Errors.Select(e => new { field = e.PropertyName, error = e.ErrorMessage })
-            });
-        }
+        var response = await _authService.RegisterAsync(request);
+        return CreatedAtAction(nameof(GetCurrentUser), new { id = response.UserId }, response);
     }
 
     [HttpPost("login")]
@@ -41,15 +29,8 @@ public class AuthController(
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<AuthResponseDto>> Login([FromBody] LoginRequestDto request)
     {
-        try
-        {
-            var response = await _authService.LoginAsync(request);
-            return Ok(response);
-        }
-        catch (ValidationException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
+        var response = await _authService.LoginAsync(request);
+        return Ok(response);
     }
 
     [HttpGet("me")]

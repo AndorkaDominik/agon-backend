@@ -25,7 +25,7 @@ public class DiscussionService(
             (d.Athlete.UserId == userId || d.Trainer.UserId == userId));
 
         if (!hasAccess)
-            throw new UnauthorizedAccessException("Nincs jogosultságod ehhez a beszélgetéshez.");
+            throw new UnauthorizedAccessException("You do not have permission to access this discussion.");
     }
 
     public async Task EnsureUserCanAccessDiscussionAsync(int discussionId, ClaimsPrincipal principal)

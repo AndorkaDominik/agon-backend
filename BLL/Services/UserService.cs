@@ -92,7 +92,7 @@ public class UserService(
         var userUpdateResult = await _userManager.UpdateAsync(user);
         if (!userUpdateResult.Succeeded)
         {
-            throw new UserUpdateFailedException("Failed to update user details.");
+            throw new UserUpdateFailedException(string.Join(" ", userUpdateResult.Errors.Select(e => e.Description)));
         }
 
         var roles = await _userManager.GetRolesAsync(user);

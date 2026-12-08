@@ -139,6 +139,13 @@ public class WorkoutPlanService(
 
     public async Task<WorkoutPlanDto> UpdatePlanAsync(int planId, WorkoutPlanDto workoutPlanDto, ClaimsPrincipal principal)
     {
+        var validator = new WorkoutPlanDtoValidator();
+        ValidationResult validationResult = validator.Validate(workoutPlanDto);
+        if (!validationResult.IsValid)
+        {
+            throw new ValidationException(validationResult.Errors);
+        }
+
         var user = await _userService.GetAuthenticatedUserAsync(principal);
 
         var workoutPlan = await _context.WorkoutPlans

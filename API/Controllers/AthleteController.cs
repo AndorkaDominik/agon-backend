@@ -7,7 +7,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(policy: "Athlete")]
+[Authorize(Policy = "Athlete")]
 public class AthleteController(AthleteService athleteService) : ControllerBase
 {
     private readonly AthleteService _athleteService = athleteService;
