@@ -18,7 +18,7 @@ public static class ServiceCollectionExtensions
     {
 
         services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+            options.UseSqlServer(configuration.GetConnectionString("DbConnection")));
 
         services.AddIdentityApiEndpoints<User>(options =>
         {
