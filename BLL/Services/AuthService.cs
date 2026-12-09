@@ -137,13 +137,6 @@ public class AuthService(
 
     public async Task LogOutUserAsync()
     {
-        try
-        {
             await _signInManager.SignOutAsync();
-        }
-        catch
-        {
-            throw new LogoutFailedException("Logout failed.");
-        }
     }
 }

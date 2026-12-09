@@ -1,9 +1,9 @@
 ﻿using FluentValidation;
 using Transfer.Dtos;
 
-public class CoachingRequestValidator : AbstractValidator<CoachingRequestDto>
+public class CoachingRequestDtoValidator : AbstractValidator<CoachingRequestDto>
 {
-    public CoachingRequestValidator()
+    public CoachingRequestDtoValidator()
     {
         RuleFor(x => x.TrainerId)
             .GreaterThan(0).WithMessage("TrainerId must be greater than 0.");

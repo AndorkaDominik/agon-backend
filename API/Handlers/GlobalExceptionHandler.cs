@@ -71,7 +71,6 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
         UserTypeNotSupportedException => (StatusCodes.Status400BadRequest, "User type not supported"),
         InvalidOperationException => (StatusCodes.Status409Conflict, "Operation conflict"),
         KeyNotFoundException => (StatusCodes.Status404NotFound, "Resource not found"),
-        AppException appEx => ((int)appEx.StatusCode, appEx.Message),
         ArgumentNullException => (StatusCodes.Status400BadRequest, "Invalid argument provided"),
         ArgumentException => (StatusCodes.Status400BadRequest, "Invalid argument provided"),
         UnauthorizedAccessException => (StatusCodes.Status401Unauthorized, "Unauthorized"),

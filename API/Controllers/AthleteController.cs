@@ -49,5 +49,4 @@ public class AthleteController(AthleteService athleteService) : ControllerBase
         var response = await _athleteService.UpdateThemeColorAsync(request, User);
         return Ok(response);
     }
-
 }

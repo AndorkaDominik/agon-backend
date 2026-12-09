@@ -1,17 +1,14 @@
 ﻿using AutoMapper;
 using BLL.Mapping;
 using BLL.Services;
-using BLL.Validators;
 using DAL;
 using DAL.Entities;
-using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Transfer.Dtos;
 
 namespace BLL;
 
@@ -38,7 +35,6 @@ public static class ServiceCollectionExtensions
 
         services.AddSingleton<IEmailSender<User>, DummyEmailSender>();
 
-        // Automapper configuration
         var mapperConfig = new MapperConfiguration(cfg =>
         {
             cfg.AddProfile<MappingProfile>();
@@ -46,7 +42,6 @@ public static class ServiceCollectionExtensions
 
         services.AddSingleton(sp => mapperConfig.CreateMapper());
        
-        // Add bll services to the dependency injection container
         services.AddScoped<AuthService>();
         services.AddScoped<UserService>();
         services.AddScoped<WorkoutSessionService>();

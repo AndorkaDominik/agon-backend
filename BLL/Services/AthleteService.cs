@@ -42,7 +42,7 @@ public class AthleteService(ApplicationDbContext context,
 
     public async Task<CoachingRequestDto> RequestCoachingAsync(CoachingRequestDto requestDto, ClaimsPrincipal principal)
     {
-        var validator = new CoachingRequestValidator();
+        var validator = new CoachingRequestDtoValidator();
         var validationResult = validator.Validate(requestDto);
 
         if (!validationResult.IsValid)
